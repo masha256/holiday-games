@@ -6,11 +6,11 @@ Linear: RET-298
 
 A static, frontend-only retro arcade site that people share by link and play on a phone or laptop. Phase 1 ships
 one game (tic-tac-toe) and two themes (a retro default and Christmas). The game and theme layers are pluggable:
-a later theme is one new folder, and a later game is one new folder plus one registry line, with no changes to the shell.
+a later theme is one new folder plus one line in `src/themes/index.ts`, and a later game is one new folder plus one registry line, with no changes to the shell.
 
 **Success:** someone opens the URL on a phone in December and lands on a Christmas-themed arcade. They tap
 tic-tac-toe and play a full game against the computer or a friend on the same device. Adding a Halloween theme
-later means adding one theme folder and nothing else.
+later means adding one theme folder and one line in the theme list, with no shell or game changes.
 
 ## Decisions
 
