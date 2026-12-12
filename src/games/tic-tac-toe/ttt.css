@@ -1,0 +1,127 @@
+/* Tic-tac-toe view. Colours come from the theme's CSS variables on <html>. */
+.ttt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.ttt-heading {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: center;
+  color: var(--highlight);
+}
+
+.ttt-btn {
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 10px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 0 var(--board-bg);
+}
+
+.ttt-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--board-bg);
+}
+
+.ttt-btn:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.ttt-btn--primary {
+  background: var(--accent-x);
+  border-color: var(--accent-x);
+  color: var(--board-bg);
+}
+
+.ttt-modes,
+.ttt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  width: min(90vw, 60vh, 420px);
+  min-width: 208px; /* 3 x 64px cells + 2 gaps */
+  aspect-ratio: 1;
+  padding: 8px;
+  background: var(--cell-border);
+  box-shadow: 6px 6px 0 0 var(--board-bg);
+}
+
+.ttt-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 12%;
+  background: var(--cell-bg);
+  border: 0;
+  transition: background-color 120ms steps(2);
+}
+
+.ttt-cell svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ttt-cell--x {
+  color: var(--accent-x);
+}
+
+.ttt-cell--o {
+  color: var(--accent-o);
+}
+
+.ttt-cell--win {
+  background: var(--highlight);
+}
+
+.ttt-board[data-over] .ttt-cell {
+  cursor: default;
+}
+
+.ttt-status {
+  margin: 0;
+  min-height: 1.6em;
+  font-size: 12px;
+  text-align: center;
+  color: var(--highlight);
+}
+
+.ttt-score {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 0;
+  font-size: 10px;
+}
+
+.ttt-score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ttt-score dt {
+  text-transform: uppercase;
+}
+
+.ttt-score dd {
+  margin: 0;
+  font-size: 14px;
+}
