@@ -22,10 +22,13 @@ describe('parseRoute', () => {
   });
 });
 
-/** Sets the hash and lets its (async) hashchange event fire before the router starts listening. */
+/** Sets the hash and waits for its (async) hashchange event, so it cannot leak into a router started afterwards. */
 async function setHash(hash: string): Promise<void> {
+  if (location.hash === (hash === '#' ? '' : hash)) return; // no change, no event
+  let fired = false;
+  window.addEventListener('hashchange', () => (fired = true), { once: true });
   location.hash = hash;
-  await new Promise((r) => setTimeout(r, 20));
+  await vi.waitFor(() => expect(fired).toBe(true));
 }
 
 describe('startRouter', () => {
@@ -43,13 +46,26 @@ describe('startRouter', () => {
     expect(seen).toEqual([{ kind: 'game', id: 'tic-tac-toe' }]);
   });
 
-  it('rewrites notfound to #/ instead of calling onRoute', async () => {
+  it('on start, replaces a notfound entry with #/ and routes home synchronously', async () => {
     await setHash('#/nope');
+    const historyLength = history.length;
     const seen: Route[] = [];
     stop = startRouter(ids, (r) => seen.push(r));
+    expect(seen).toEqual([{ kind: 'home' }]);
     expect(location.hash).toBe('#/');
-    expect(seen).toEqual([]);
-    await vi.waitFor(() => expect(seen).toEqual([{ kind: 'home' }]));
+    expect(history.length).toBe(historyLength);
+  });
+
+  it('on a later hashchange to notfound, replaces it with #/ and routes home', async () => {
+    await setHash('#/tic-tac-toe');
+    const seen: Route[] = [];
+    stop = startRouter(ids, (r) => seen.push(r));
+    const historyLength = history.length;
+    location.hash = '#/nope'; // the user's navigation adds one entry; the rewrite must not add another
+    await vi.waitFor(() => expect(seen).toHaveLength(2));
+    expect(seen).toEqual([{ kind: 'game', id: 'tic-tac-toe' }, { kind: 'home' }]);
+    expect(location.hash).toBe('#/');
+    expect(history.length).toBe(historyLength + 1);
   });
 
   it('follows hashchange until stopped', async () => {

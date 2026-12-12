@@ -10,14 +10,17 @@ export function parseRoute(hash: string, gameIds: readonly string[]): Route {
 }
 
 /**
- * Calls `onRoute` now and on every `hashchange`. An unknown route is rewritten to `#/`
- * (whose own hashchange then reports home) instead of being reported. Returns a stop function.
+ * Calls `onRoute` now and on every `hashchange`. An unknown route replaces its history entry
+ * with `#/` (no new entry, so Back still leaves the page; replaceState fires no hashchange)
+ * and is reported as home. Returns a stop function.
  */
 export function startRouter(gameIds: readonly string[], onRoute: (r: Route) => void): () => void {
   const handle = (): void => {
     const route = parseRoute(location.hash, gameIds);
-    if (route.kind === 'notfound') location.hash = '#/';
-    else onRoute(route);
+    if (route.kind === 'notfound') {
+      history.replaceState(null, '', '#/');
+      onRoute({ kind: 'home' });
+    } else onRoute(route);
   };
   window.addEventListener('hashchange', handle);
   handle();
