@@ -16,6 +16,9 @@ export function chooseMove(board: Board, side: Mark, level: Level, rng: () => nu
 }
 
 function hardMove(board: Board, side: Mark): number {
+  // The full search from an empty board is slow on phones and always picks the centre
+  // (every opening draws, and the tie order puts the centre first).
+  if (board.every((c) => c === null)) return 4;
   let best = -Infinity;
   let bestMove = -1;
   for (const i of orderedEmpties(board)) {

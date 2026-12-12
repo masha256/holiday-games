@@ -69,6 +69,7 @@
   padding: 12%;
   background: var(--cell-bg);
   border: 0;
+  touch-action: manipulation; /* no double-tap zoom on quick taps */
   transition: background-color 120ms steps(2);
 }
 

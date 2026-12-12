@@ -82,6 +82,13 @@ export function mountTicTacToe(
     root.replaceChildren(heading, picker);
   }
 
+  /** Runs `action`; if `trigger` had keyboard focus, moves focus to `target()` afterwards. */
+  function keepFocus(trigger: HTMLElement, action: () => void, target: () => HTMLElement | null | undefined): void {
+    const hadFocus = document.activeElement === trigger;
+    action();
+    if (hadFocus) target()?.focus();
+  }
+
   function start(m: Mode): void {
     mode = m;
     round = 1;
@@ -105,11 +112,21 @@ export function mountTicTacToe(
     scoreEl = document.createElement('dl');
     scoreEl.className = 'ttt-score';
 
+    // Both buttons disappear from the tab order (disabled / removed), so focus follows the user.
     againBtn = button('ttt-btn ttt-btn--primary', 'Play again', () => {
-      round++;
-      newRound();
+      if (!againBtn) return;
+      keepFocus(
+        againBtn,
+        () => {
+          round++;
+          newRound();
+        },
+        () => cells[0],
+      );
     });
-    const changeBtn = button('ttt-btn', 'Change mode', showPicker);
+    const changeBtn: HTMLButtonElement = button('ttt-btn', 'Change mode', () =>
+      keepFocus(changeBtn, showPicker, () => root.querySelector<HTMLButtonElement>('.ttt-modes button')),
+    );
     const actions = document.createElement('div');
     actions.className = 'ttt-actions';
     actions.append(againBtn, changeBtn);

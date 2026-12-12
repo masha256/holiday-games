@@ -73,6 +73,14 @@ describe('tic-tac-toe AI', () => {
       expect(chooseMove(emptyBoard(), 'X', 'hard', () => 0)).toBe(4);
     });
 
+    it('hard answers an empty board with the centre, without a full search', () => {
+      const t0 = performance.now();
+      const move = chooseMove(emptyBoard(), 'X', 'hard', () => 0);
+      const elapsed = performance.now() - t0;
+      expect(move).toBe(4);
+      expect(elapsed).toBeLessThan(20);
+    });
+
     it('hard takes an immediate win over a block', () => {
       // O wins at 5 (3-4-5); X threatens 2 (0-1-2), which comes earlier in the tie order.
       const board = boardOf([0, 1, 8], [3, 4]);

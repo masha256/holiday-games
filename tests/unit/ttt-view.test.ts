@@ -352,6 +352,40 @@ describe('accessibility', () => {
     expect(marks()[7]).toBe('O');
   });
 
+  it('Play again moves focus to the first cell when it had focus', () => {
+    mount();
+    button(/2 players/i).click();
+    tap(0, 3, 1, 4, 2);
+    const again = button(/play again/i);
+    again.focus();
+    again.click();
+    expect(document.activeElement).toBe(cell(0));
+  });
+
+  it('Play again does not move focus when it did not have focus', () => {
+    mount();
+    button(/2 players/i).click();
+    tap(0, 3, 1, 4, 2);
+    button(/play again/i).click();
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('Change mode moves focus to the first mode button when it had focus', () => {
+    mount();
+    button(/2 players/i).click();
+    const change = button(/change mode/i);
+    change.focus();
+    change.click();
+    expect(document.activeElement).toBe(button(/cpu easy/i));
+  });
+
+  it('Change mode does not move focus when it did not have focus', () => {
+    mount();
+    button(/2 players/i).click();
+    button(/change mode/i).click();
+    expect(document.activeElement).toBe(document.body);
+  });
+
   it('status line has aria-live="polite"', () => {
     mount();
     button(/easy/i).click();

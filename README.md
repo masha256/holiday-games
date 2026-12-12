@@ -36,9 +36,10 @@ An unknown id is ignored. Picking a theme in the header replaces the URL overrid
 ### Adding a theme
 
 1. Create a folder `src/themes/<id>/` with an `index.ts` exporting a `ThemeDefinition`
-   (see `src/themes/types.ts`): `id`, `name`, optional date `window`, `cssVars`, the `x`/`o`
-   piece SVGs (`src/themes/pixel-svg.ts` turns a pixel grid into one), the `move`/`win`/`draw`
-   sounds and optional `ambient`/`celebrate` canvas effects.
+   (see `src/themes/types.ts` for the exact shape): `id`, `name`, optional date `window`,
+   `cssVars`, the piece SVGs `pieces.x` / `pieces.o` (`src/themes/pixel-svg.ts` turns a pixel
+   grid into one), the `sounds.move` / `sounds.win` / `sounds.draw` note sequences and optional
+   canvas effects `effects.ambient` / `effects.celebrate`.
 2. Add one line to the `themes` array in `src/themes/index.ts`.
 
 Effects are skipped when the user prefers reduced motion.
