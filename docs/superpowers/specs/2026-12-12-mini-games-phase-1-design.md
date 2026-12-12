@@ -123,7 +123,7 @@ new one (unless reduced motion is on), and notifies subscribers. Game state is k
 
 ## Tic-tac-toe
 
-**Flow:** `#/tic-tac-toe` shows the mode picker (*Vs computer: Easy*, *Vs computer: Hard*, *2 players*). Picking a
+**Flow:** `#/tic-tac-toe` shows the mode picker: three buttons labelled *CPU Easy*, *CPU Hard* and *2 players* (the labels from the approved mockup). Picking a
 mode shows the board, a status line, the score, **Play again** and **Change mode**.
 
 **Engine (`engine.ts`):** `Board = (Mark | null)[]` with 9 cells, row-major. `Mark = 'X' | 'O'`.

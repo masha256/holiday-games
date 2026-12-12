@@ -223,6 +223,8 @@ Linear: RET-298
   - `?theme=christmas applies`: `html[data-theme="christmas"]`.
   - `switching theme mid-game keeps marks`: 2 players, place 2 marks, pick Retro in the header picker → `data-theme="default"`, 2 cells still labelled X/O.
   - `unknown route goes home`: `/#/nope` → URL hash `#/`, the arcade card is visible.
+  - `reduced motion disables snow`: context with `reducedMotion: 'reduce'`, `/?theme=christmas` → after ~500 ms the ambient canvas (`canvas[data-layer="ambient"]`) has no non-transparent pixels (read via `getImageData` in `page.evaluate`) (Ruling R14).
+  - Mode buttons are labelled `CPU Easy`, `CPU Hard`, `2 players` (spec § Tic-tac-toe).
 - [ ] **Step 3: Run** `npm run e2e` → PASS.
 - [ ] **Step 4: Final gates:** `npm run typecheck && npm test && npm run e2e && npm run build` all green; record the counts.
 - [ ] **Step 5: Commit** `test: playwright smoke + README (<this task's sub-ticket ID>)`.
