@@ -38,7 +38,7 @@ Linear: RET-298
 
 ---
 
-### Task 1: Project scaffold and tic-tac-toe engine
+### Task 1: Project scaffold and tic-tac-toe engine — RET-300
 
 **Files:**
 - Create: `package.json`, `tsconfig.json`, `vite.config.ts`, `index.html` (minimal placeholder `<div id="app">`), `src/main.ts` (empty boot stub), `src/games/tic-tac-toe/engine.ts`
@@ -64,7 +64,7 @@ Linear: RET-298
 - [ ] **Step 5: Run** `npm test && npm run typecheck` → PASS.
 - [ ] **Step 6: Commit** `git commit -m "feat: scaffold + tic-tac-toe engine (<this task's sub-ticket ID>)"`.
 
-### Task 2: Computer player
+### Task 2: Computer player — RET-301
 
 **Files:**
 - Create: `src/games/tic-tac-toe/ai.ts`
@@ -89,7 +89,7 @@ Linear: RET-298
 - [ ] **Step 4: Run** `npm test && npm run typecheck` → PASS.
 - [ ] **Step 5: Commit** `feat: tic-tac-toe AI easy/hard (<this task's sub-ticket ID>)`.
 
-### Task 3: Theme contract, resolution and prefs
+### Task 3: Theme contract, resolution and prefs — RET-302
 
 **Files:**
 - Create: `src/themes/types.ts`, `src/themes/resolve.ts`, `src/core/prefs.ts`
@@ -113,7 +113,7 @@ Linear: RET-298
 - [ ] **Step 5: Run** `npm test && npm run typecheck` → PASS.
 - [ ] **Step 6: Commit** `feat: theme contract, date resolution, prefs (<this task's sub-ticket ID>)`.
 
-### Task 4: Default and Christmas themes
+### Task 4: Default and Christmas themes — RET-303
 
 **Files:**
 - Create: `src/themes/default/index.ts`, `src/themes/christmas/index.ts`, `src/themes/christmas/snow.ts`, `src/themes/index.ts`, `public/fonts/PressStart2P-Regular.woff2`, `public/fonts/OFL.txt`
@@ -133,7 +133,7 @@ Linear: RET-298
 - [ ] **Step 4: Run** `npm test && npm run typecheck` → PASS.
 - [ ] **Step 5: Commit** `feat: default + christmas themes, snow effect, pixel font (<this task's sub-ticket ID>)`.
 
-### Task 5: Core runtime: router, registry, sound, theme controller, effects layer
+### Task 5: Core runtime: router, registry, sound, theme controller, effects layer — RET-304
 
 **Files:**
 - Create: `src/core/router.ts`, `src/core/registry.ts`, `src/core/sound.ts`, `src/core/theme-controller.ts`, `src/shell/effects-layer.ts`, `src/games/types.ts`
@@ -159,7 +159,7 @@ Linear: RET-298
 - [ ] **Step 4: Run** `npm test && npm run typecheck` → PASS.
 - [ ] **Step 5: Commit** `feat: router, registry, sound, theme controller, effects layer (<this task's sub-ticket ID>)`.
 
-### Task 6: Shell: header, arcade home, boot
+### Task 6: Shell: header, arcade home, boot — RET-305
 
 **Files:**
 - Create: `src/shell/header.ts`, `src/shell/home.ts`, `src/shell/app.ts`, `src/styles.css`
@@ -180,7 +180,7 @@ Linear: RET-298
 - [ ] **Step 4: Run** `npm test && npm run typecheck && npm run build` → PASS. Run `npm run dev` and check in a phone-sized browser window that home renders in both themes (`?theme=christmas`).
 - [ ] **Step 5: Commit** `feat: shell, header, arcade home, boot (<this task's sub-ticket ID>)`.
 
-### Task 7: Tic-tac-toe view and registration
+### Task 7: Tic-tac-toe view and registration — RET-306
 
 **Files:**
 - Create: `src/games/tic-tac-toe/view.ts`, `src/games/tic-tac-toe/index.ts`, `src/games/tic-tac-toe/ttt.css`
@@ -206,7 +206,7 @@ Linear: RET-298
 - [ ] **Step 4: Run** `npm test && npm run typecheck && npm run build` → PASS; play a few games in `npm run dev` (phone viewport, both themes).
 - [ ] **Step 5: Commit** `feat: tic-tac-toe view + registration (<this task's sub-ticket ID>)`.
 
-### Task 8: Playwright smoke test and final gates
+### Task 8: Playwright smoke test and final gates — RET-307
 
 **Files:**
 - Create: `playwright.config.ts`, `tests/e2e/smoke.spec.ts`, `README.md`
