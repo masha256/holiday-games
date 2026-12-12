@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  // Relative asset URLs so dist/ works from any static host path.
+  base: './',
   test: {
     environment: 'node',
     include: ['tests/unit/**/*.test.ts'],

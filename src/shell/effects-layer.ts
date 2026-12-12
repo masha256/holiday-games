@@ -3,8 +3,9 @@ export interface EffectsLayer {
   celebrate(fn?: (c: HTMLCanvasElement) => void): void;
 }
 
-function makeCanvas(): HTMLCanvasElement {
+function makeCanvas(layer: 'ambient' | 'celebrate'): HTMLCanvasElement {
   const c = document.createElement('canvas');
+  c.dataset.layer = layer; // styles.css stacks the layers around the page content
   c.setAttribute('aria-hidden', 'true');
   Object.assign(c.style, {
     position: 'fixed',
@@ -22,8 +23,8 @@ function makeCanvas(): HTMLCanvasElement {
  * Everything is a no-op while `reducedMotion()` is true; a throwing effect is logged and dropped.
  */
 export function createEffectsLayer(parent: HTMLElement, reducedMotion: () => boolean): EffectsLayer {
-  const ambientCanvas = makeCanvas();
-  const celebrateCanvas = makeCanvas();
+  const ambientCanvas = makeCanvas('ambient');
+  const celebrateCanvas = makeCanvas('celebrate');
   parent.append(ambientCanvas, celebrateCanvas);
 
   const size = (): void => {

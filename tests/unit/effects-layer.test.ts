@@ -92,6 +92,9 @@ describe('effects layer', () => {
     // celebrate is stacked above ambient
     const canvases = [...document.body.querySelectorAll('canvas')];
     expect(canvases.indexOf(c!)).toBeGreaterThan(canvases.indexOf(a!));
+    // the stylesheet stacks them by data-layer
+    expect(a!.dataset.layer).toBe('ambient');
+    expect(c!.dataset.layer).toBe('celebrate');
   });
 
   it('sizes canvases to the window before calling an effect, and on resize', () => {
