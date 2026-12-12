@@ -43,8 +43,15 @@ describe('resolveTheme by date', () => {
     expect(resolveTheme(themes, on(4, 1), null).theme).toBe(spring);
   });
 
-  it('uses local date parts', () => {
-    expect(resolveTheme(themes, new Date(2026, 11, 1, 0, 0, 1), null).theme).toBe(xmas);
+  it('uses local date parts on both sides of midnight', () => {
+    // Precondition: TZ is pinned to a negative offset, so these local times differ from UTC.
+    const lateNov30 = new Date(2026, 10, 30, 23, 30); // local Nov 30, already Dec 1 in UTC
+    const earlyDec1 = new Date(2026, 11, 1, 0, 0, 1); // local Dec 1
+    expect(lateNov30.getUTCDate()).toBe(1);
+    expect(lateNov30.getUTCMonth()).toBe(11);
+
+    expect(resolveTheme(themes, lateNov30, null).theme).toBe(def);
+    expect(resolveTheme(themes, earlyDec1, null).theme).toBe(xmas);
   });
 
   it('the first matching window wins when two overlap', () => {
