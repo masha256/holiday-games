@@ -146,7 +146,7 @@ Linear: RET-298
   - `type Route = { kind: 'home' } | { kind: 'game'; id: string } | { kind: 'notfound' }`; `parseRoute(hash: string, gameIds: readonly string[]): Route`; `startRouter(gameIds, onRoute: (r: Route) => void): () => void` (it listens to `hashchange`, fires once on start, and on `notfound` sets `location.hash = '#/'` instead of calling `onRoute`).
   - `registry.ts`: `games: GameDefinition[]` (empty here; Task 7 adds tic-tac-toe) and `gameIds(): string[]`.
   - `interface Sound { supported: boolean; muted: boolean; setMuted(m: boolean): void; play(seq: NoteSeq): void }`; `createSound(prefs: Prefs, AudioCtor?: typeof AudioContext | undefined): Sound`. The AudioContext is created lazily on the first `play` while unmuted (or on `setMuted(false)`, which runs inside a click); gain 0.08; square wave.
-  - `interface ThemeController { current(): ThemeDefinition; set(id: string | null): void /* null = auto; persists */; subscribe(cb): () => void }`; `createThemeController(opts: { themes; prefs; today: Date; urlOverride: string | null; root: HTMLElement; effects: EffectsLayer })`. Applying a theme sets each css var on `root.style`, `root.dataset.theme = id`, calls `effects.setAmbient(theme.effects?.ambient)`, notifies subscribers.
+  - `interface ThemeController { current(): ThemeDefinition; selection(): string | null /* URL override if present, else saved pref, else null = Auto */; set(id: string | null): void /* null = auto; persists */; subscribe(cb): () => void }`; `createThemeController(opts: { themes; prefs; today: Date; urlOverride: string | null; root: HTMLElement; effects: EffectsLayer })`. Applying a theme sets each css var on `root.style`, `root.dataset.theme = id`, calls `effects.setAmbient(theme.effects?.ambient)`, notifies subscribers.
   - `interface EffectsLayer { setAmbient(fn?: (c: HTMLCanvasElement) => () => void): void; celebrate(fn?: (c: HTMLCanvasElement) => void): void }`; `createEffectsLayer(parent: HTMLElement, reducedMotion: () => boolean): EffectsLayer`. One fixed, `pointer-events:none`, `aria-hidden` canvas sized to the window (resized on `resize`). Both methods are no-ops under reduced motion; each effect call is wrapped in try/catch → `console.error` and stop.
 
 - [ ] **Step 1: Write the failing tests:**
@@ -173,7 +173,7 @@ Linear: RET-298
 - [ ] **Step 1: Write the failing tests** (with a fake game whose `mount` records calls and returns a spy teardown):
   - `home lists a card per game plus a disabled coming-soon card`; the card links to `#/<id>`.
   - `navigating to #/<id> mounts the game in #view`; `route change tears down previous game` (spy called once).
-  - header: the picker has the options `Auto (by date)`, `Retro`, `Christmas`, preselected to the saved override or Auto; `change` calls `theme.set`. The mute button shows `aria-pressed` = muted, toggles `sound.setMuted`, and is hidden when `!sound.supported`.
+  - header: the picker has the options `Auto (by date)`, `Retro`, `Christmas`, preselected to `theme.selection()` (null → Auto); `change` calls `theme.set`. The mute button shows `aria-pressed` = muted, toggles `sound.setMuted`, and is hidden when `!sound.supported`.
   - `title links to #/`.
 - [ ] **Step 2: Run** → FAIL.
 - [ ] **Step 3: Implement.** `styles.css`: `@font-face` for Press Start 2P (`font-display: swap`); all colours from vars; `image-rendering: pixelated`; mobile-first layout; `@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }`.
