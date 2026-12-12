@@ -34,7 +34,7 @@ src/
   shell/
     header.ts          title (links to #/), theme picker <select>, mute toggle
     home.ts            arcade menu: a card per registered game + a "more coming soon" card
-    effects-layer.ts   one fixed full-screen <canvas>, owns the running ambient effect
+    effects-layer.ts   two fixed full-screen <canvas> layers (ambient below, celebrate above); owns the running ambient effect
   core/
     router.ts          parseRoute(hash) (pure) + startRouter(onRoute)
     registry.ts        games: GameDefinition[]

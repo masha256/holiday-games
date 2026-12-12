@@ -147,12 +147,12 @@ Linear: RET-298
   - `registry.ts`: `games: GameDefinition[]` (empty here; Task 7 adds tic-tac-toe) and `gameIds(): string[]`.
   - `interface Sound { supported: boolean; muted: boolean; setMuted(m: boolean): void; play(seq: NoteSeq): void }`; `createSound(prefs: Prefs, AudioCtor?: typeof AudioContext | undefined): Sound`. The AudioContext is created lazily on the first `play` while unmuted (or on `setMuted(false)`, which runs inside a click); gain 0.08; square wave.
   - `interface ThemeController { current(): ThemeDefinition; selection(): string | null /* URL override if present, else saved pref, else null = Auto */; set(id: string | null): void /* null = auto; persists */; subscribe(cb): () => void }`; `createThemeController(opts: { themes; prefs; today: Date; urlOverride: string | null; root: HTMLElement; effects: EffectsLayer })`. Applying a theme sets each css var on `root.style`, `root.dataset.theme = id`, calls `effects.setAmbient(theme.effects?.ambient)`, notifies subscribers.
-  - `interface EffectsLayer { setAmbient(fn?: (c: HTMLCanvasElement) => () => void): void; celebrate(fn?: (c: HTMLCanvasElement) => void): void }`; `createEffectsLayer(parent: HTMLElement, reducedMotion: () => boolean): EffectsLayer`. One fixed, `pointer-events:none`, `aria-hidden` canvas sized to the window (resized on `resize`). Both methods are no-ops under reduced motion; each effect call is wrapped in try/catch → `console.error` and stop.
+  - `interface EffectsLayer { setAmbient(fn?: (c: HTMLCanvasElement) => () => void): void; celebrate(fn?: (c: HTMLCanvasElement) => void): void }`; `createEffectsLayer(parent: HTMLElement, reducedMotion: () => boolean): EffectsLayer`. Two stacked fixed, `pointer-events:none`, `aria-hidden` canvases sized to the window (resized on `resize`): one for the ambient effect, one above it for celebrate (both snow effects clear their whole canvas every frame, so they must not share one — Ruling R5). Both methods are no-ops under reduced motion; each effect call is wrapped in try/catch → `console.error` and stop.
 
 - [ ] **Step 1: Write the failing tests:**
   - router: `''`/`'#'`/`'#/'` → home; `'#/tic-tac-toe'` and `'#/tic-tac-toe/'` with the id registered → game; `'#/nope'` → notfound; `startRouter` rewrites notfound to `#/` (jsdom).
   - theme-controller: the urlOverride wins and **is not saved**; `set('christmas')` saves and applies (`root.dataset.theme`, a css var); `set(null)` clears the pref and re-resolves by date; a stale saved id is removed on create; subscribers fire on set and stop after unsubscribe; `effects.setAmbient` is called with the new theme's ambient.
-  - effects-layer: `reducedMotion() → true` means the ambient fn is never called; a throwing ambient fn is caught (spy on `console.error`) and doesn't rethrow; replacing the ambient calls the previous stop.
+  - effects-layer: `reducedMotion() → true` means the ambient fn is never called; a throwing ambient fn is caught (spy on `console.error`) and doesn't rethrow; replacing the ambient calls the previous stop; `ambient and celebrate receive different canvases`.
   - sound: `supported:false` when AudioCtor is undefined and `play` doesn't throw; muted by default → `play` creates no context; after `setMuted(false)` `play` schedules one oscillator per non-rest note (fake AudioContext recorder); `setMuted` persists to prefs.
 - [ ] **Step 2: Run** → FAIL.
 - [ ] **Step 3: Implement.**
@@ -176,7 +176,7 @@ Linear: RET-298
   - header: the picker has the options `Auto (by date)`, `Retro`, `Christmas`, preselected to `theme.selection()` (null → Auto); `change` calls `theme.set`. The mute button shows `aria-pressed` = muted, toggles `sound.setMuted`, and is hidden when `!sound.supported`.
   - `title links to #/`.
 - [ ] **Step 2: Run** → FAIL.
-- [ ] **Step 3: Implement.** `styles.css`: `@font-face` for Press Start 2P (`font-display: swap`); all colours from vars; `image-rendering: pixelated`; mobile-first layout; `@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }`.
+- [ ] **Step 3: Implement.** `styles.css`: `@font-face` for Press Start 2P (`font-display: swap`, `src: url('/fonts/PressStart2P-Regular.woff2') format('woff2')` — Task 4 shipped it there); all colours from vars; `image-rendering: pixelated`; mobile-first layout; `@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }`.
 - [ ] **Step 4: Run** `npm test && npm run typecheck && npm run build` → PASS. Run `npm run dev` and check in a phone-sized browser window that home renders in both themes (`?theme=christmas`).
 - [ ] **Step 5: Commit** `feat: shell, header, arcade home, boot (<this task's sub-ticket ID>)`.
 
