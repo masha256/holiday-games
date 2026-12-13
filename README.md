@@ -5,6 +5,9 @@ Vite + vanilla TypeScript, no backend, no runtime dependencies, no third-party n
 requests. `npm run build` emits `dist/`, which works from any static host (asset URLs are
 relative).
 
+**Live:** https://masha256.github.io/holiday-games/. Every push to `main` is tested, built and
+published by `.github/workflows/pages.yml`.
+
 ## Scripts
 
 | Command             | What it does                                                   |
